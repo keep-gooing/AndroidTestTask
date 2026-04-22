@@ -24,5 +24,4 @@ class NetworkDataProvider(
             .fromJson(json, NetworkVendorsData::class.java)
             .vendors
     }
-
 }

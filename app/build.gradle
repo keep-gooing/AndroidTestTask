@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace 'com.youarelaunched.challenge'
-    compileSdk gradleDependencies.compileSdk
+    compileSdk 33
 
     defaultConfig {
         applicationId "com.youarelaunched.challenge"
-        minSdk gradleDependencies.minSdk
-        targetSdk gradleDependencies.targetSdk
+        minSdk 26
+        targetSdk 33
         versionCode 1
         versionName "1.0"
 
@@ -21,32 +21,28 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled true
-            shrinkResources true
-            applicationIdSuffix ".app"
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
-        debug {
-            minifyEnabled false
-            shrinkResources false
-            applicationIdSuffix ".development"
-        }
     }
-
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
     kotlinOptions {
         jvmTarget = '1.8'
     }
+
     buildFeatures {
         compose true
     }
+
     composeOptions {
-        kotlinCompilerExtensionVersion = conposeCompillerVersion
+        kotlinCompilerExtensionVersion = "1.4.3"
     }
+
     packagingOptions {
         resources {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
@@ -55,15 +51,22 @@ android {
 }
 
 dependencies {
+    implementation 'androidx.core:core-ktx:1.9.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.5.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.5.1'
+    implementation 'androidx.activity:activity-compose:1.6.0'
 
-    implementation compose.activity
-    implementation compose.ui
-    implementation compose.material
-    implementation compose.runtime
-    implementation compose.foundation
-    implementation compose.foundationLayout
-    implementation compose.uiToolingPreview
+    def composeVersion = "1.3.1"
+    implementation "androidx.compose.ui:ui:$composeVersion"
+    implementation "androidx.compose.ui:ui-tooling-preview:$composeVersion"
+    implementation "androidx.compose.foundation:foundation:$composeVersion"
+    implementation "androidx.compose.foundation:foundation-layout:$composeVersion"
+    implementation "androidx.compose.material:material:$composeVersion"
+    implementation "androidx.compose.material:material-icons-extended:$composeVersion"
+    implementation "androidx.compose.runtime:runtime:$composeVersion"
 
-    implementation retrofit.jsonConverter
+    implementation "io.coil-kt:coil-compose:2.2.2"
+    implementation "io.coil-kt:coil-svg:2.2.2"
 
+    implementation "com.squareup.retrofit2:converter-gson:2.9.0"
 }
